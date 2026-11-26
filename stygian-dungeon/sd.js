@@ -46,3 +46,19 @@
   box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) show(index + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
 })();
+
+/* Cookie notice: the Google Ads tag loads only after Accept, and the choice is remembered in this browser. */
+(function () {
+  var box = document.getElementById('consent'); if (!box) return;
+  var KEY = 'cvg-consent', get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  var load = function () {
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-977779353'; document.head.appendChild(s);
+    gtag('js', new Date()); gtag('config', 'AW-977779353');
+  };
+  var set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) { } box.hidden = true; if (v === 'yes') load(); };
+  var v = get();
+  if (v === 'yes') load(); else if (v !== 'no') box.hidden = false;
+  document.getElementById('consent-yes').addEventListener('click', function () { set('yes'); });
+  document.getElementById('consent-no').addEventListener('click', function () { set('no'); });
+})();
