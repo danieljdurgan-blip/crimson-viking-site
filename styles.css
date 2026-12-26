@@ -173,3 +173,6 @@ footer a{color:var(--paper)}
   .shots{grid-template-columns:repeat(4,minmax(0,1fr))}
   .facts>div{grid-template-columns:9.5rem 1fr}
 }
+
+.btn .sico{width:1.25em;height:1.25em;flex:none;margin-right:.55em;vertical-align:-.22em}
+.btn{display:inline-flex;align-items:center;justify-content:center}
